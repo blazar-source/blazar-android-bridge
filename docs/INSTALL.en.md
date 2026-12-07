@@ -99,6 +99,54 @@ Install the APK through Android's normal package installer. Existing installatio
 
 Client configuration differs by application and may require a plan or developer setting that supports remote MCP. Do not enter credentials into an AI conversation.
 
+### 4.1. Connect Android Bridge to ChatGPT directly (recommended)
+
+The standalone installer above exposes an OAuth-protected HTTPS MCP endpoint. An OpenAI API key or Secure MCP Tunnel is **not required** for this connection.
+
+1. Open [ChatGPT Plugins](https://chatgpt.com/#settings/Connectors) in the web app. Select **+ → Add custom MCP server**. Account/workspace permissions must allow custom MCP servers. The current interface does not require enabling developer mode first; older interfaces may differ.
+2. Enter the name `BLAZAR Android Native` and an optional description (for example, "Manage my authorized Android devices").
+3. Under Connection, select the server URL option and enter `https://android.example.com/mcp`, replacing the example with your actual domain.
+4. Choose **OAuth**. The Bridge provides authorization metadata and Dynamic Client Registration (DCR). Use discovery/DCR if offered; do not enter an OpenAI API key, device pairing code or the owner password into the MCP URL or client-secret field. Do not choose unauthenticated access.
+5. Review the risk warning, acknowledge it and select **Create as a plugin**. Install/connect the resulting personal plugin, if prompted. During OAuth, verify the browser opens your own HTTPS domain and enter the Bridge owner password only on its approval page. Approve access deliberately.
+6. Review the discovered tools. In a chat, select the plugin with `@`, then ask it to call `android_devices` and `android_device_info` for your enrolled alias. A real device response is the acceptance criterion, not merely a successful plugin creation. Review write-action confirmations before approving them.
+
+If discovery fails, verify HTTPS, both metadata endpoints from section 2, the exact MCP URL and OAuth settings. Keep the agent and server running. Do not weaken authentication to solve a connection error.
+
+Official current UI reference: [Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) · [ChatGPT Help Center](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+
+### 4.2. Optional: OpenAI Secure MCP Tunnel
+
+A tunnel provides a private connection from your MCP endpoint to supported OpenAI products. It is an alternative to direct MCP ingress, not a prerequisite for Android Bridge. The public standalone edition has not yet been accepted end-to-end through this optional transport. Follow OpenAI's current [Secure MCP Tunnel guide](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) and [tunnel-client onboarding](https://github.com/openai/tunnel-client/blob/master/docs/onboarding.md) for your version.
+
+**Create the tunnel and a restricted runtime key**
+
+1. Sign in to [OpenAI Platform](https://platform.openai.com/). Select your intended organization and make sure you have Tunnels Read + Manage permissions.
+2. Open [Tunnels settings](https://platform.openai.com/settings/organization/tunnels). Create a tunnel, associate it with the intended ChatGPT workspace, and copy the full `tunnel_id`. If needed, use the [organization roles](https://platform.openai.com/settings/organization/people/roles) and [groups](https://platform.openai.com/settings/organization/people/groups) pages to arrange access with your administrator.
+3. Open [Runtime API keys](https://platform.openai.com/settings/organization/api-keys). Create a separate restricted runtime key with Tunnels Read + Use for the intended tunnel. The runtime key authenticates tunnel-client to OpenAI, not ChatGPT to the Android Bridge. Never use an organization admin key as the daemon key. Copy the secret once and keep it in a private local secret store.
+4. Download the supported [tunnel-client release](https://github.com/openai/tunnel-client/releases/latest) using the Platform download link or the official repository. Install the binary for the operating system/CPU on a host that can reach your MCP server and make outbound HTTPS connections to OpenAI. Check `tunnel-client help quickstart`.
+
+**Run and verify the HTTP connection**
+
+The official tunnel client supports an HTTP MCP binding through environment configuration. For a foreground test on Linux/Bash, use your existing HTTPS MCP endpoint as the upstream, so TLS and the canonical OAuth resource stay consistent. Replace the example tunnel ID and origin. Consult the current CLI help if your client version requires a different configuration workflow.
+
+```bash
+read -rs -p "Tunnel runtime API key: " CONTROL_PLANE_API_KEY; echo
+export CONTROL_PLANE_API_KEY
+export CONTROL_PLANE_TUNNEL_ID="tunnel_REPLACE_WITH_YOUR_ID"
+export MCP_SERVER_URL="https://android.example.com/mcp"
+tunnel-client run
+```
+
+The foreground process must remain running for discovery and tool calls. Inspect the client's local readiness UI/endpoints as described in the official onboarding guide; do not expose the admin UI publicly. Keep runtime secrets out of shell history, chat, logs, repository files and command-line arguments. After the test stops, unset the runtime key in that shell. For persistent operation use the official runtime/service deployment guidance with a protected secret source.
+
+**Add the custom plugin**
+
+Repeat section 4.1, but select **Tunnel** under Connection. Select the associated tunnel or enter the full `tunnel_id`; keep OAuth authentication enabled. The runtime API key is not entered in ChatGPT. Install/connect the plugin, authenticate on your own owner page, and test the same read-only tools. If the tunnel is not listed, verify the workspace association and Tunnels Read + Use permission.
+
+Important: OpenAI's tunnel carries MCP traffic; it does not automatically publish the Android Agent HTTPS routes, owner web pages, or browser-facing OAuth endpoints. The Agent still needs its configured HTTPS origin. Any private-ingress deployment must preserve required device/OAuth reachability and exact origin/signature/resource binding; do not replace the origin with a tunnel ID or remove OAuth. Public plugin-directory submission is a separate OpenAI process; a private Secure MCP Tunnel is not a public plugin distribution endpoint.
+
+This section is optional setup guidance based on official OpenAI documentation reviewed 2026-12-07, not a claim that the standalone tunnel path has been physically accepted.
+
 ## 5. Operations and recovery
 
 - The owner page lists authorized devices and supports pause/resume of new gateway requests. A pause is not revocation, and does not necessarily stop already accepted commands or local jobs. Complete active work before pausing. To stop the Agent itself use its local Stop action; manage registered services separately.

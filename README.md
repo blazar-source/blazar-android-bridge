@@ -69,6 +69,8 @@ This standalone edition deliberately excludes the desktop-integrated peer_transf
 3. Open the owner page at `https://YOUR-DOMAIN/owner/devices`, authenticate, select a new device alias, and enter the generated code in the Agent.
 4. Start the foreground Agent, explicitly enable remote commands, then connect a compatible remote MCP client to `https://YOUR-DOMAIN/mcp` using owner OAuth.
 
+For ChatGPT, see [the step-by-step plugin and optional Secure MCP Tunnel setup](docs/INSTALL.en.md#41-connect-android-bridge-to-chatgpt-directly-recommended).
+
 ## Release status
 
 **1.0.0 standalone source preview.** Based on the accepted internal 1.0 Agent. The public adaptation makes the server origin configurable at build/deployment time and removes desktop integration. Source regression tests and a separately signed fixture build are checked. The public clean-host installation and first enrollment on a third physical device have not yet been accepted end-to-end. Treat this as a source preview for technically experienced self-hosters, not a hosted service or universal ready-to-install APK.
