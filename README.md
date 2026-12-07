@@ -50,7 +50,15 @@ The published repository contains source and configuration templates, not a priv
 
 ## Licensing
 
-This is a public source-visible repository. A reusable open-source license has not yet been selected by the owner; do not assume MIT/Apache rights. Third-party dependencies are obtained separately under their own licenses. See [NOTICE](NOTICE.md).
+This project is distributed under the **[BLAZAR Personal Use License 1.0](LICENSE)** (source-available, not open source).
+
+Personal, non-commercial use, private learning and modifications for your own needs are free. Commercial, business, organizational or paid professional use requires the author's prior written permission. General redistribution and sublicensing are not granted, except as independently permitted by law or GitHub's applicable terms. See the [full license](LICENSE) and [NOTICE](NOTICE.md). For commercial licensing, contact the owner through [a GitHub issue](https://github.com/blazar-source/blazar-android-bridge/issues/new?title=Commercial%20licensing%20request); keep confidential details private.
+
+## Support the project
+
+If you find BLAZAR useful, you can support its development through [Boosty](https://boosty.to/blazarart/donate). Donations are voluntary and do not grant commercial licensing rights.
+
+[![Boosty donation QR code](docs/assets/boosty-donate-qr.png)](https://boosty.to/blazarart/donate)
 
 ## Documentation
 

@@ -1,0 +1,134 @@
+BLAZAR Personal Use License 1.0
+Effective date: 2026-12-07
+Copyright (c) 2026 BLAZAR
+Licensor: BLAZAR, https://github.com/blazar-source
+
+ENGLISH
+
+1. Scope and permission
+Subject to these terms, the Licensor grants an individual a free, non-exclusive,
+non-transferable copyright license to download, copy, build, install, run,
+study and modify the BLAZAR Android Bridge software and project-owned
+documentation solely for that individual's personal, non-commercial purposes.
+This includes private learning, experimentation and hobby projects, on the
+individual's own or rented computing resources. Paying for one's own server
+or other infrastructure does not, by itself, make such personal use commercial.
+
+2. Commercial use requires permission
+Any commercial, business, organizational or paid professional use is outside
+this personal-use grant and requires the Licensor's prior written permission
+under separate terms. Examples include using the software in business
+operations, performing paid work, offering paid access or hosting, integrating
+it into commercial products or services, reselling it, or using it for direct
+or indirect commercial advantage. Donations do not confer commercial rights.
+
+3. Distribution and reserved rights
+This license does not grant a general right to redistribute, sublicense,
+sell, or publish modified versions of the software. Separate written
+permission is required for rights not granted here, except to the extent
+that applicable law or the terms of the hosting platform independently
+permit an activity (including GitHub's applicable public-repository viewing
+and forking rights). Keep copyright, attribution and license notices in
+permitted copies and modifications. All rights not expressly granted are
+reserved by the Licensor. No trademark license is granted.
+
+4. Third-party components
+These terms apply only to material for which the Licensor controls the
+relevant rights. Third-party software and materials remain subject to
+their respective licenses; nothing here limits rights granted by those
+licenses or by applicable law.
+
+5. Lawful and authorized use
+Use the software lawfully and only with devices, accounts and systems you
+own or are explicitly authorized to manage.
+
+6. Warranty and liability
+To the extent permitted by applicable law, the software is provided
+"AS IS", without warranties of any kind. The Licensor is not liable for
+damages arising from use of the software to the extent permitted by law.
+Nothing in this license excludes rights or remedies that cannot lawfully
+be excluded.
+
+7. Termination
+The license terminates if you fail to comply with its conditions. Any
+further use requiring permission must cease unless the Licensor grants
+written permission. This does not limit rights independently granted
+by law or third-party licenses.
+
+For commercial licensing requests, contact the Licensor through the
+project repository: https://github.com/blazar-source/blazar-android-bridge
+Do not post confidential information in public issues.
+
+RUSSIAN / РУССКИЙ
+
+Лицензия BLAZAR для личного использования 1.0
+Дата вступления в силу: 7 декабря 2026 года
+Авторские права (c) 2026 BLAZAR
+Правообладатель: BLAZAR, https://github.com/blazar-source
+
+1. Область действия и разрешение
+На условиях настоящей лицензии правообладатель бесплатно предоставляет
+физическому лицу неисключительное, непередаваемое право скачивать,
+копировать, собирать, устанавливать, запускать, изучать и изменять
+программное обеспечение BLAZAR Android Bridge и принадлежащую проекту
+документацию исключительно для собственных личных некоммерческих целей.
+Допускаются личное обучение, эксперименты и любительские проекты на
+собственных или арендованных вычислительных ресурсах. Оплата собственного
+сервера или иной инфраструктуры сама по себе не делает такое личное
+использование коммерческим.
+
+2. Коммерческое использование только с разрешения
+Коммерческое использование, применение в деятельности организаций или
+бизнеса и оплачиваемой профессиональной работе не входят в разрешение
+для личного использования и требуют предварительного письменного
+разрешения правообладателя на отдельных условиях. Например, использование
+в бизнес-процессах, выполнение оплачиваемой работы, предоставление
+платного доступа или хостинга, включение в коммерческие продукты или услуги,
+перепродажа либо использование для прямой или косвенной коммерческой выгоды.
+Пожертвования не предоставляют коммерческих прав.
+
+3. Распространение и сохранение прав
+Настоящая лицензия не предоставляет общего права распространять программное
+обеспечение, выдавать сублицензии, продавать или публиковать изменённые
+версии. Для не предоставленных настоящей лицензией прав требуется отдельное
+письменное разрешение, кроме действий, самостоятельно разрешённых применимым
+законом или условиями платформы размещения (в том числе прав просмотра и
+создания форков публичных репозиториев, предоставляемых условиями GitHub).
+Сохраняй сведения об авторских правах, авторстве и лицензии в разрешённых
+копиях и изменениях. Все явно не предоставленные права сохраняются за
+правообладателем. Право на товарные знаки не предоставляется.
+
+4. Сторонние компоненты
+Настоящие условия применяются только к материалам, соответствующими правами
+на которые распоряжается правообладатель. Стороннее программное обеспечение
+и материалы регулируются собственными лицензиями; настоящие условия не
+ограничивают права, предоставленные этими лицензиями или законом.
+
+5. Законное и разрешённое использование
+Используй программное обеспечение законно и только с устройствами,
+учётными записями и системами, которыми ты владеешь либо на управление
+которыми имеешь явное разрешение.
+
+6. Гарантии и ответственность
+В пределах, допустимых применимым законодательством, программное
+обеспечение предоставляется «КАК ЕСТЬ», без каких-либо гарантий.
+Правообладатель не несёт ответственности за ущерб от использования
+программного обеспечения в пределах, допустимых законом. Настоящая
+лицензия не исключает права или средства правовой защиты, которые
+невозможно исключить по закону.
+
+7. Прекращение действия
+При нарушении условий предоставленное лицензией разрешение прекращается.
+Дальнейшее использование, требующее разрешения, должно быть прекращено,
+если правообладатель не предоставил письменное разрешение. Это не
+ограничивает самостоятельные права, предоставленные законом или
+лицензиями сторонних компонентов.
+
+По вопросам коммерческой лицензии обращайся к правообладателю через
+репозиторий проекта: https://github.com/blazar-source/blazar-android-bridge
+Не размещай конфиденциальную информацию в публичных issues.
+
+Both language versions describe the same grant. In case of a discrepancy,
+the Russian text prevails.
+Обе языковые версии описывают одно разрешение. При расхождениях
+преимущественную силу имеет русский текст.
