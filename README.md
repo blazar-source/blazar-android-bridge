@@ -1,10 +1,37 @@
 # BLAZAR Android Bridge
 
-**Self-hosted Android control through Model Context Protocol (MCP).**
+## Your Android. Your apps. Your AI.
 
-[Русский README](README.ru.md) · [Installation (EN)](docs/INSTALL.en.md) · [Установка (RU)](docs/INSTALL.ru.md)
+**Stop asking AI which buttons to press. Ask it to get the job done.**
 
-BLAZAR Android Bridge is an independent Android Native agent and HTTPS MCP server for managing devices you own and explicitly authorize. It does not require the desktop BLAZAR MCP Bridge, a Windows computer, USB debugging, root, or Shizuku for ordinary operation.
+What if your AI assistant could work with your phone or tablet instead of just explaining what to do? Open an app, inspect the screen, organize files, check device resources, or run a Python task in Termux — all through a conversation with a compatible MCP client.
+
+BLAZAR Android Bridge connects an AI assistant to your real Android device through the Model Context Protocol (MCP). It is not another chatbot installed on your phone. It is the bridge that lets your AI take action, with you in control.
+
+[Get started (EN)](docs/INSTALL.en.md) · [Быстрый старт (RU)](docs/INSTALL.ru.md) · [Русский README](README.ru.md) · [Download source preview](https://github.com/blazar-source/blazar-android-bridge/releases)
+
+**Android 13+ · Self-hosted HTTPS MCP · Free for personal non-commercial use**
+
+> Public source preview 1.0.0. You need your own Linux server with HTTPS and an APK built for its address. No always-on desktop PC, desktop BLAZAR MCP Bridge, USB debugging, root or Shizuku is required for ordinary operation after setup.
+
+## Imagine asking your AI
+
+| Your request | What BLAZAR enables |
+| --- | --- |
+| "Open my notes app and show me what's on the screen." | Launch an app and inspect its UI or an authorized screen-sharing session. |
+| "Find the documents in Downloads and tell me their sizes." | Browse permitted Android storage and inspect file information. |
+| "Check my battery, available storage and memory." | Request actual device diagnostics instead of guessing. |
+| "Run my Python script in Termux and check its result." | Execute authorized commands or registered workloads and inspect their logs. |
+| "Put these files into a separate folder." | Create directories, copy or move files within permitted storage. |
+
+These are example requests, not automatic workflows: the available actions depend on the MCP client, your device, local permissions and the configured tools.
+
+## Why BLAZAR?
+
+- **Your hardware, your choice of AI.** Connect a compatible remote MCP client rather than tying the device to a single AI provider.
+- **No desktop dependency.** A phone or tablet can be an independent automation node, with optional Termux workloads and local service supervision.
+- **Your infrastructure.** Use your own HTTPS server, owner credentials and Android signing key; no default connection to the author's server.
+- **Your permission matters.** Pairing, remote control, screen access and sensitive Android operations remain under owner and OS control.
 
 ## What it does
 
