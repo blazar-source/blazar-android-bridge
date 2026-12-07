@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh BLAZAR Native status snapshot
+
+[Timer]
+OnBootSec=5s
+OnUnitActiveSec=30s
+AccuracySec=5s
+Unit=blazar-native-status.service
+
+[Install]
+WantedBy=timers.target

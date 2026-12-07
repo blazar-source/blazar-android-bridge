@@ -1,0 +1,24 @@
+[Unit]
+Description=BLAZAR Native device pairing and heartbeat
+After=network.target
+
+[Service]
+Type=simple
+Group=blazar-android-native-ipc
+WorkingDirectory=/opt/blazar-android-native
+EnvironmentFile=/etc/blazar-android-native/origin.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+User=blazar-android-native-agent
+ExecStart=/opt/blazar-android-native/venv/bin/python /opt/blazar-android-native/agent_transport.py --db /var/lib/blazar-android-native-agent/devices.sqlite3
+ReadWritePaths=/var/lib/blazar-android-native-agent
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

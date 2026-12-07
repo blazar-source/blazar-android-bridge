@@ -1,0 +1,25 @@
+# Merge into an existing Caddyfile, or use as the full file on a clean host.
+# Requires public DNS and TCP 80/443 for automatic TLS.
+android.example.com {
+    @pair path /agent/v1/pair /agent/v1/recover /agent/v1/challenge /agent/v1/heartbeat
+    handle @pair {
+        reverse_proxy 127.0.0.1:18768 {
+            header_up Host 127.0.0.1:18768
+        }
+    }
+    @command path /agent/v2/challenge /agent/v2/wait /agent/v2/result
+    handle @command {
+        reverse_proxy 127.0.0.1:18770 {
+            header_up Host 127.0.0.1:18770
+        }
+    }
+    @mcp path /mcp /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/mcp /.well-known/oauth-authorization-server /authorize /token /register /revoke /owner/approve /owner/devices
+    handle @mcp {
+        reverse_proxy 127.0.0.1:18769 {
+            header_up Host 127.0.0.1:18769
+        }
+    }
+    handle {
+        respond "Not found" 404
+    }
+}

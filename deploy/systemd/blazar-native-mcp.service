@@ -1,0 +1,25 @@
+[Unit]
+Description=BLAZAR standalone Android Native MCP and owner OAuth
+Wants=blazar-native-pairing.service blazar-native-commands.service blazar-native-status.timer
+After=network.target blazar-native-pairing.service blazar-native-commands.service
+
+[Service]
+Type=simple
+Group=blazar-android-native-ipc
+WorkingDirectory=/opt/blazar-android-native
+EnvironmentFile=/etc/blazar-android-native/origin.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+User=blazar-android-native-mcp
+ExecStart=/opt/blazar-android-native/venv/bin/python /opt/blazar-android-native/android_owner_gateway.py --db /var/lib/blazar-android-native-mcp/oauth.sqlite3 --password-file /var/lib/blazar-android-native-mcp/owner.hash --devices-file /etc/blazar-android-native/devices.json --port 18769 --native-snapshot /var/lib/blazar-android-native-status/status.json --command-socket /run/blazar-android-native-ipc/commands.sock --control-tools --manage-devices
+ReadWritePaths=/var/lib/blazar-android-native-mcp
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

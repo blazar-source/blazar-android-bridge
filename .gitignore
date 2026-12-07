@@ -1,0 +1,23 @@
+# Local state and secrets: never commit
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+*.apk
+*.aab
+*.local.json
+*.hash
+*.log
+__pycache__/
+.venv/
+venv/
+agent/build/
+build/

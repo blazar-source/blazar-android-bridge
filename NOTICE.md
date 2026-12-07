@@ -1,0 +1,5 @@
+# Notice / Уведомление
+
+This repository publishes BLAZAR Android Bridge source for inspection and evaluation. No additional open-source license is designated at this time. The owner has not granted a blanket MIT, Apache, or other license. Applicable law and GitHub terms continue to apply. Third-party libraries, Android SDK, Shizuku, Python packages and Caddy are obtained separately under their respective licenses. No third-party SDK binaries, device data, private signing keys or private infrastructure configuration are distributed here.
+
+Репозиторий публикует исходники BLAZAR Android Bridge для ознакомления и оценки. Дополнительная открытая лицензия пока не определена владельцем. Не следует предполагать распространение по MIT, Apache или иной лицензии. Применяются соответствующие правовые нормы и условия GitHub. Сторонние библиотеки, Android SDK, Shizuku, Python-пакеты и Caddy загружаются отдельно на условиях их собственных лицензий. SDK-бинарники, данные устройств, закрытые ключи и приватная конфигурация инфраструктуры здесь не распространяются.

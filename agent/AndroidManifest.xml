@@ -1,0 +1,43 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.blazar.android.agent" android:versionCode="26" android:versionName="1.0.0">
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+  <queries><package android:name="com.termux"/><package android:name="moe.shizuku.privileged.api"/><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent><intent><action android:name="android.intent.action.UNINSTALL_PACKAGE"/><data android:scheme="package"/></intent></queries>
+  <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+  <uses-permission android:name="com.termux.permission.RUN_COMMAND"/>
+  <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
+  <application android:label="BLAZAR Android Agent" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
+    <provider android:name="rikka.shizuku.ShizukuProvider"
+        android:authorities="com.blazar.android.agent.shizuku"
+        android:multiprocess="false" android:enabled="true" android:exported="true"
+        android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+    <service android:name=".AgentService" android:exported="false" android:foregroundServiceType="specialUse">
+      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Owner-started visible device connection and registered local service supervision"/>
+    </service>
+    <service android:name=".ScreenCaptureService" android:exported="false" android:foregroundServiceType="mediaProjection"/>
+    <service android:name=".AgentAccessibility" android:label="BLAZAR Android Control" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/blazar_accessibility"/>
+    </service>
+    <receiver android:name=".AgentBootReceiver" android:exported="false">
+      <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+    </receiver>
+    <receiver android:name=".TermuxResultReceiver" android:exported="false"/>
+    <receiver android:name=".ApkInstallResultReceiver" android:exported="false"/>
+    <activity android:name=".AppRemovalActivity" android:exported="false"/>
+    <activity android:name=".MainActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

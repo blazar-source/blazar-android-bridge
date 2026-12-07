@@ -1,0 +1,16 @@
+[Unit]
+Description=BLAZAR Native non-secret device status snapshot
+
+[Service]
+Type=oneshot
+User=blazar-android-native-agent
+Group=blazar-android-native-ipc
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/blazar-android-native/venv/bin/python /opt/blazar-android-native/publish_native_status.py /var/lib/blazar-android-native-agent/devices.sqlite3 /var/lib/blazar-android-native-status/status.json
+ReadWritePaths=/var/lib/blazar-android-native-status
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
